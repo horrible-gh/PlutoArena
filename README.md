@@ -11,7 +11,10 @@ starts two StarCraft windows (yours and Pluto's), creates a LAN Melee game,
 brings Pluto into it and sets the races. You only choose your color and click
 **Ok**.
 
-> **Current version: PlutoArena v2.2**
+> **Current version: PlutoArena v2.2.1** - a modified build of
+> [PlutoArena v2.2](https://github.com/drvladimirdjapic-maker/PlutoArena) with the extra ranks G, H and I.
+> Source: [`PlutoArena-2.2.1-source/`](PlutoArena-2.2.1-source/PlutoArena), test report (Korean):
+> [`REPORT.md`](PlutoArena-2.2.1-source/REPORT.md). The download below is the original v2.2 without these ranks.
 
 ## Download
 
@@ -27,8 +30,9 @@ StarCraft: Remastered and download a supported Pluto AI release separately
 ## Features
 
 - **Pluto 1.0 and Pluto 2.0** (2.0 runs on the CPU, no GPU needed) - pick one in the launcher
-- **Difficulty ranks S to F**, like the ladder: S = full strength; S-B only
-  add reaction delay, from C down also an APM limit
+- **Difficulty ranks S to I**, like the ladder: S = full strength; S-B only
+  add reaction delay, from C down also an APM limit; G, H and I are 3/4, 2/3
+  and 1/2 of rank F for practice
 - **REMATCH** - play again without restarting StarCraft
 - **Ladder mode** - 2 wins in a row = rank up, 2 losses = rank down
 - **Game summary** after each game, with Pluto 2.0's own win-probability chart
@@ -133,9 +137,18 @@ the bridge, difficulty modules, maps, LAN profiles and OCR support.
 | D | 0.40 s | 170 |
 | E | 0.60 s | 130 |
 | F | 0.80 s | 100 (beginner) |
+| G | 1.07 s | 74 (3/4 of F, about 135 APM in the game) |
+| H | 1.20 s | 65 (2/3 of F, about 120 APM in the game) |
+| I | 1.60 s | 49 (1/2 of F, about 90 APM in the game) |
 
 S to B differ only in reaction time, so Pluto plays "like itself", just
 slower to react. From C down the APM limit also cuts its bursts in fights.
+
+The APM limit counts orders. Selecting units is free for Pluto, but StarCraft's
+own APM counts selections too, so rank F (limit 100) shows about 180 APM in the
+game. G, H and I are set so that this *real* APM is about 3/4, 2/3 and 1/2 of
+rank F. `PlutoArena.log` has an `ACTIVITY` line after each game with Pluto's real
+APM; the three limits can be adjusted in `PlutoArena.ini` (`ApmG`, `ApmH`, `ApmI`).
 
 ---
 
@@ -209,7 +222,9 @@ folders (see the parameters at the top of `publish.ps1`).
 | `StatsForm.cs` | STATS window: results by Pluto's race, your race and map |
 | `ArenaLauncher.cs` | PLAY: starts Pluto and StarCraft, clicks through the menus, supervises the game, rematch, team mode, other-PC mode |
 | `PlutoStarter.cs` | Starts Pluto's StarCraft and loads the bridge (hash checks, bridge.ini, scr-loader) |
+| `ArenaActivity.cs` | Counts Pluto's real APM from the bridge log (`ACTIVITY` in `PlutoArena.log`) |
 | `ArenaMenuText.cs` | Text-only menu decisions (LAN games list, profiles), tested in `tests/MenuRegression` |
+| `tests/BridgeThrottle` | Measures the APM limit of the shipped `pluto-scr-tuned.dll` |
 | `ArenaSetup.cs` | SETUP window and the checks (StarCraft version, Pluto files, bridge, OCR) |
 | `ArenaConfig.cs` | `PlutoArena.ini` |
 | `ArenaPlatform.cs` | Windows or Wine; screen reading on/off (manual mode) |

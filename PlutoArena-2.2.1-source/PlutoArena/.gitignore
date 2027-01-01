@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+*.user
+.vs/
+
+# Installer build
+installer/output/
+installer/payload/
+
+# Local bridge checkout (see bridge-patch/README.md)
+bridge-src/
+bridge-src.zip
+
+# Runtime files written next to the exe
+PlutoArena.ini
+PlutoArena.log
+PlutoArena-stats.txt
+debug/
